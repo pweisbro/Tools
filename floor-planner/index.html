@@ -513,9 +513,9 @@ const LIB = [
   { type: "my_media", name: "Turntable stand", w: 26, d: 17, h: 25, c: "#1d1f22" },
   { type: "my_records", name: "Record crate", w: 15, d: 13, h: 13, c: "#6b4a32" },
   { type: "my_sub", name: "Subwoofer", w: 14, d: 15, h: 15, c: "#1d1f22" },
-  { type: "my_egglamp", name: "Woven egg lamp", w: 9, d: 9, h: 13, c: "#e07a2c" },
-  { type: "my_wovenlamp", name: "Woven floor lamp", w: 16, d: 16, h: 28, c: "#c79a5b" },
-  { type: "my_pleatlamp", name: "Pleated floor lamp", w: 13, d: 13, h: 58, c: "#f1ead8" },
+  { type: "my_egglamp", name: "BÖJA woven lamp", w: 10, d: 10, h: 17, c: "#e0893c" },
+  { type: "my_wovenlamp", name: "KNIXHULT woven floor lamp", w: 18, d: 18, h: 26, c: "#d08a48" },
+  { type: "my_pleatlamp", name: "ÖKENSAND pleated lamp", w: 12, d: 12, h: 63, c: "#f1ead8" },
   { type: "my_jug", name: "Glass jug", w: 13, d: 13, h: 22, c: "#cfe3e6" },
   { type: "my_cornershelf", name: "Corner wall shelf", w: 12, d: 12, h: 46, c: "#3a2f28" },
   { type: "my_whiteshelf", name: "White open shelf", w: 48, d: 13, h: 40, c: "#ecebe6" },
@@ -621,14 +621,14 @@ const example = () => ({
     cur("my_records", "Record crate", -3.75, 1.3, 0, 15, 13, 13, "#6b4a32"),
     cur("my_spkstand", "Right speaker on its stand", 4.0, 1.5, 17, 8, 11, 39, "#1d1f22"),
     cur("my_media", "Turntable stand + receiver", 5.35, 1.1, 0, 24, 17, 24, "#1d1f22"),
-    cur("my_wovenlamp", "Woven floor lamp", 6.6, 2.5, 0, 16, 16, 30, "#c79a5b"),
+    cur("my_wovenlamp", "KNIXHULT woven floor lamp", 6.6, 2.5, 0, 18, 18, 26, "#d08a48"),
     cur("my_pouf", "Teal velvet stool", 6.2, 4.5, 0, 15, 15, 18, "#1f5a5c"),
     cur("my_hangplant", "Hanging plant by the glass", 6.6, 1.6, 0, 14, 14, 30, "#4f7a3c", { e: 54 }),
     cur("my_cornershelf", "Corner wall shelf", -6.75, 0.55, 0, 12, 12, 46, "#3a2f28", { e: 50 }),
     cur("my_block", "Black stand under the jug", -6.6, 1.35, 0, 15, 15, 9, "#1d1f22"),
     cur("my_jug", "Glass jug", -6.6, 1.35, 0, 13, 13, 20, "#cfe3e6", { e: 9 }),
     cur("my_sub", "Subwoofer", -6.6, 3.0, 270, 16, 14, 15, "#1d1f22"),
-    cur("my_egglamp", "Woven egg lamp", -6.6, 3.0, 0, 9, 9, 13, "#e07a2c", { e: 15 }),
+    cur("my_egglamp", "BÖJA woven lamp", -6.6, 3.0, 0, 10, 10, 17, "#e0893c", { e: 15 }),
     // The two Kallax units. "ins" is one letter per cube, top row first, left to right as you face the unit (see KX).
     cur("my_kallax", "Kallax 1×4 by the wall", -6.78, 6.4, 270, 58, 15.4, 16.5, "#d8c4a0", { ins: "spmg" }),
     cur("my_wallspk", "Left surround speaker", -7.3, 11.3, 270, 5.5, 5, 66, "#1d1f22"),
@@ -636,7 +636,7 @@ const example = () => ({
     cur("my_coffee", "Oval coffee table", 1.9, 6.9, 4, 54, 27, 17, "#a5523e"),
     cur("my_kallax", "Kallax 2×4 behind the couch", 0.0, 13.15, 0, 58, 15.4, 30.3, "#aeb1b1", { c2: "#cdb48a", ins: "bmdsbbkc" }),
     cur("my_lantern", "Candle (white lantern)", -0.85, 13.1, 0, 7, 5, 10, "#f1efe8", { e: 30.3 }),
-    cur("my_pleatlamp", "Pleated floor lamp", 2.95, 13.4, 0, 13, 13, 58, "#f1ead8"),
+    cur("my_pleatlamp", "ÖKENSAND pleated lamp", 2.95, 13.4, 0, 12, 12, 63, "#f1ead8"),
     cur("my_whiteshelf", "White zig-zag shelf (over the AC grille)", 6.9, 10.7, 90, 48, 13, 40, "#ecebe6"),
     cur("my_wallspk", "Right surround speaker", 7.12, 12.5, 90, 5.5, 5, 9, "#1d1f22", { e: 60 }),
     cur("plant", "Snake plant", 6.75, 8.3, 0, 14, 14, 30, "#3f6b3a"),
@@ -689,6 +689,9 @@ if (!S) {
   S = example();
 }
 S.items.forEach((i) => { uid = Math.max(uid, i.id + 1); });
+// Dec 29 lamp photos: a lamp still at its first guessed size and name takes the real IKEA one (once; anything resized or renamed is left alone).
+if (!S.lampFix) { const F = { my_egglamp: [9, 9, 13, 10, 10, 17, "Woven egg lamp", "BÖJA woven lamp"], my_wovenlamp: [16, 16, 30, 18, 18, 26, "Woven floor lamp", "KNIXHULT woven floor lamp"], my_pleatlamp: [13, 13, 58, 12, 12, 63, "Pleated floor lamp", "ÖKENSAND pleated lamp"] };
+  S.items.forEach((i) => { const f = F[i.type]; if (!f) return; if (i.w === f[0] && i.d === f[1] && i.h === f[2]) { i.w = f[3]; i.d = f[4]; i.h = f[5]; } if (i.name === f[6]) i.name = f[7]; }); S.lampFix = 1; }
 // Layouts from before walls were editable carry no walls, so they get the cleaned-up scan walls.
 function withShell(v) {
   if (!Array.isArray(v.walls)) v.walls = JSON.parse(JSON.stringify(DEFAULT_WALLS));
@@ -1493,11 +1496,55 @@ function bMyAlexDesk2(g, W, D, H, c) {
   P(g, cyl(0.04, 0.04, 1.1, 8), "#1d2023", 0.55, H + 0.55, -D / 2 + 0.15, { edge: false });
   [[-0.35, 2.05, 1.2, 0.1], [1.3, 1.75, 1.05, -0.18]].forEach(([x, mw, mh, ry]) => { P(g, box(mw, mh, 0.08), "#1d2023", x, H + 0.4 + mh / 2, -D / 2 + 0.5, { ry }); P(g, box(mw * 0.94, mh * 0.9, 0.01), "#0c0d10", x, H + 0.4 + mh / 2, -D / 2 + 0.546, { ry, edge: false, shadow: false }); });
 }
+// ---- Dec 29 lamp + couch photos: the real IKEA lamps, and the sectional with nothing left on it ----
+const lathe = (pts, n = 16) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
+function weave(g, pts, c, n) { const m = new THREE.Mesh(lathe(pts, n), new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: 0.45 })); m.scale.set(1.012, 1, 1.012); g.add(m); }
+function bMyEggLamp2(g, W, D, H, c) {
+  // IKEA BÖJA table lamp: a woven bamboo egg, open at the top, on a small nickel foot.
+  const r = W / 2, y0 = 0.09, h = H - y0, pts = [[0.36, 0], [0.68, 0.13], [0.9, 0.33], [1, 0.55], [0.96, 0.74], [0.8, 0.9], [0.6, 1]].map(([a, b]) => [a * r, y0 + b * h]);
+  P(g, cyl(r * 0.36, r * 0.44, y0, 14), "#b9bcc2", 0, y0 / 2, 0, { edge: false });
+  P(g, lathe(pts, 18), c, 0, 0, 0, { edge: false, side: THREE.DoubleSide, emissive: 0x8a3a10, op: 0.9 }); weave(g, pts, "#7a4a22", 12);
+}
+function bMyWovenLamp2(g, W, D, H, c) {
+  // IKEA KNIXHULT floor lamp: a woven bamboo basket shade, wider at the bottom, held just off the floor by a crossed bamboo frame.
+  const r = W / 2, y0 = H * 0.1, pts = [[0.93, 0], [0.92, 0.3], [0.85, 0.58], [0.74, 0.8], [0.58, 0.93], [0.4, 0.97]].map(([a, b]) => [a * r, y0 + b * (H - y0)]);
+  P(g, lathe(pts, 18), c, 0, 0, 0, { edge: false, side: THREE.DoubleSide, emissive: 0x7a3a10, op: 0.9 }); weave(g, pts, "#6f4520", 14);
+  const wood = "#b98a52", bar = (x0, yA, z0, x1, yB, z1) => { const a = new THREE.Vector3(x0, yA, z0), b = new THREE.Vector3(x1, yB, z1), m = P(g, cyl(0.022, 0.022, a.distanceTo(b), 6), wood, 0, 0, 0, { edge: false });
+    m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); };
+  for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.4, cx = Math.cos(a), sz = Math.sin(a);
+    bar(cx * r, 0, sz * r, cx * r * 0.86, H * 0.68, sz * r * 0.86); bar(cx * r * 0.86, H * 0.68, sz * r * 0.86, cx * r * 0.5, H * 0.97, sz * r * 0.5); bar(cx * r * 0.5, H * 0.97, sz * r * 0.5, 0, H, 0); }
+}
+function bMyPleatLamp3(g, W, D, H, c) {
+  // IKEA ÖKENSAND floor lamp: one tall pleated shade, a little narrower at the top, rounded at the bottom, on three short wood legs.
+  // Three bulbs sit stacked inside, so it lights in three zones; only the bottom two have bulbs.
+  const leg = Math.min(0.9, H * 0.17), rb = W / 2, rt = W * 0.34, sh = H - leg, zh = sh / 3;
+  [0, 1, 2].forEach((i) => { const a = (i / 3) * Math.PI * 2 + 0.5, m = P(g, cyl(0.035, 0.028, leg + 0.25, 6), "#c9a36b", Math.cos(a) * W * 0.42, leg / 2 + 0.05, Math.sin(a) * W * 0.42, { edge: false }); m.rotation.z = -Math.cos(a) * 0.3; m.rotation.x = Math.sin(a) * 0.3; });
+  [0x7a6840, 0x7a6840, 0x2c261a].forEach((em, i) => { const r0 = rb + (rt - rb) * (i / 3), r1 = rb + (rt - rb) * ((i + 1) / 3);
+    P(g, cyl(r1, r0, zh, 30, true), c, 0, leg + zh * (i + 0.5), 0, { side: THREE.DoubleSide, emissive: em, edge: false, flat: true }); });
+  P(g, cyl(rb, rb * 0.8, 0.06, 24), c, 0, leg - 0.03, 0, { edge: false, emissive: 0x7a6840 });
+  P(g, cyl(rt, rt, 0.02, 24), shade(c, 0.9), 0, H - 0.01, 0, { edge: false, shadow: false });
+}
+function bMySectional2(g, W, D, H, c) {
+  // Teal corduroy sectional with nothing left on it: wide low arms, two seat cushions and the long chaise cushion (local +x end),
+  // three loose back cushions, and one mustard pillow at each end.
+  const c2 = shade(c, 1.12), c3 = shade(c, 0.8), seatH = H * 0.53, armH = H * 0.66, armW = Math.min(0.85, W * 0.09), baseH = seatH - H * 0.15;
+  const mainD = D * 0.6, backD = Math.min(0.7, mainD * 0.22), chW = W * 0.34, zBack = -D / 2, innerW = W - armW * 2, chX = W / 2 - armW - chW / 2, runW = innerW - chW, cushH = H * 0.16;
+  P(g, box(W, H * 0.8, backD), c, 0, H * 0.4, zBack + backD / 2);
+  [-1, 1].forEach((s) => P(g, box(armW, armH, mainD), c, s * (W / 2 - armW / 2), armH / 2, zBack + mainD / 2));
+  P(g, box(runW, baseH, mainD - backD), c3, -innerW / 2 + runW / 2, baseH / 2, zBack + backD + (mainD - backD) / 2);
+  P(g, box(chW, baseH, D - backD), c3, chX, baseH / 2, zBack + backD + (D - backD) / 2);
+  const cw = runW / 2, sd = mainD - backD + 0.06;
+  for (let i = 0; i < 2; i++) P(g, box(cw - 0.05, cushH, sd), c2, -innerW / 2 + cw * (i + 0.5), baseH + cushH / 2, zBack + backD + sd / 2);
+  P(g, box(chW - 0.05, cushH, D - backD + 0.04), c2, chX, baseH + cushH / 2, zBack + backD + (D - backD + 0.04) / 2);
+  [[-innerW / 2 + cw * 0.5, cw], [-innerW / 2 + cw * 1.5, cw], [chX, chW]].forEach(([x, w]) => P(g, box(w - 0.08, H * 0.46, 0.55), c2, x, baseH + cushH + H * 0.2, zBack + backD + 0.24, { rx: -0.16 }));
+  [[-innerW / 2 + 0.75, 0.3], [chX + chW / 2 - 0.75, -0.3]].forEach(([x, ry]) => P(g, box(1.35, 1.3, 0.4), K.mustard, x, baseH + cushH + 0.62, zBack + backD + 0.72, { ry, rx: -0.3, flat: true }));
+}
+
 const BUILD = { sofa: bSofa, sectional: bSectional, chair: bChair, dchair: bDchair, officechair: bOfficechair, cushion: bCushion, coffee: bTable, dining: bTable, oval: bOval, rtable: bRtable, desk: bDesk, console: bConsole, nightstand: bNightstand, shelf: bShelf, cabinet: bCabinet, dresser: bDresser, tvstand: bTvstand, cart: bCart, rack: bRack, box: bBox, basket: bBasket, laundry: bBasket, bed: bBed, rug: bRug, lamp: bLamp, plant: bPlant, tv: bTv, monitor: bMonitor, pc: bPc, speaker: bSpeaker, receiver: bReceiver, fridge: bFridge, stove: bStove, counter: bCounter, sink: bSink, toilet: bToilet, tub: bTub,
   my_sectional: bMySectional, my_coffee: bMyCoffee, my_cubby: bMyCubby, my_boxtop: bMyBoxTop, my_console: bMyConsole, my_sidelamp: bMySideLamp, my_stool: bMyStool, my_pad: bMyPad, my_pillows: bMyPillows, my_runner: bMyRunner, my_rug: bMyRug, my_pc: bMyPC, my_foldchair: bMyFoldChair, my_wireshelf: bMyWireShelf, my_cooler: bMyCooler, my_woodchair: bMyWoodChair, my_boxes: bMyBoxes, my_flat: bMyFlat, my_palm: bMyPalm, my_bed: bMyBed, my_ottoman: bMyOttoman, my_crate: bMyCrate, my_bag: bMyBag, my_helmet: bMyHelmet, my_plainshelf: bMyPlainShelf,
   my_trunk: bMyTrunk, my_pouf: bMyPouf, my_media: bMyMedia, my_records: bMyRecords, my_sub: bMySub, my_egglamp: bMyEggLamp, my_wovenlamp: bMyWovenLamp, my_pleatlamp: bMyPleatLamp, my_jug: bMyJug, my_cornershelf: bMyCornerShelf, my_whiteshelf: bMyWhiteShelf, my_hangplant: bMyHangPlant, my_alexdesk: bMyAlexDesk, my_crateshelf: bMyCrateShelf, my_droptable: bMyDropTable, my_windsor: bMyWindsor, my_scratcher: bMyScratcher, my_litter: bMyLitter, my_trash: bMyTrash, my_bedhb: bMyBedHB, my_tallchest: bMyTallChest, my_hamper: bMyHamper, my_catperch: bMyCatPerch, my_plantstand: bMyPlantStand,
   my_kallax: bMyKallax, my_lantern: bMyLantern, my_tvconsole: bMyTvConsole, my_spkstand: bMySpkStand, my_wallspk: bMyWallSpk, my_block: bMyBlock, my_deskchair: bMyDeskChair };
-Object.assign(BUILD, { my_media: bMyMedia2, my_whiteshelf: bMyWhiteShelf2, my_crateshelf: bMyCrateShelf2, my_alexdesk: bMyAlexDesk2, my_pleatlamp: bMyPleatLamp2 });
+Object.assign(BUILD, { my_media: bMyMedia2, my_whiteshelf: bMyWhiteShelf2, my_crateshelf: bMyCrateShelf2, my_alexdesk: bMyAlexDesk2, my_pleatlamp: bMyPleatLamp3, my_egglamp: bMyEggLamp2, my_wovenlamp: bMyWovenLamp2, my_sectional: bMySectional2 });
 
 const meshes = new Map(); // id -> { g, pick }
 const meshCache = new Map(); // meshKey -> THREE.Group (unit: feet, centered, floor at 0)

@@ -202,7 +202,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   <aside class="rail">
     <header>
       <h1>Apartment Model</h1>
-      <p>Your apartment as a low-poly model, to scale from the Oct 18 scan, with the furniture placed from the Nov 14 photos. Names ending in (≈) are the rough spots worth a nudge. The TV wall is the top edge of the living room; the balcony is on its right.</p>
+      <p>Your apartment as a low-poly model, to scale from the Oct 18 scan, with the furniture placed from your photos (living room and office from Dec 29). Names ending in (≈) are the rough spots worth a nudge. The TV wall is the top edge of the living room; the balcony is on its right.</p>
     </header>
 
     <section aria-labelledby="h-sel" id="sel-sec">
@@ -268,6 +268,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             <label class="f" style="flex:1">Shape<select id="s-type"></select></label>
             <label class="row muted"><input id="s-flip" type="checkbox"> Mirror</label>
           </div>
+          <div id="s-ins-row" hidden><div class="muted" style="margin-bottom:4px">Inserts, as you face it</div><div id="s-ins" style="display:grid;gap:4px"></div></div>
           <div class="readout" id="s-read"></div>
           <div class="row">
             <button id="s-rot">Rotate 90°</button>
@@ -512,15 +513,15 @@ const LIB = [
   { type: "my_media", name: "Turntable stand", w: 26, d: 17, h: 25, c: "#1d1f22" },
   { type: "my_records", name: "Record crate", w: 15, d: 13, h: 13, c: "#6b4a32" },
   { type: "my_sub", name: "Subwoofer", w: 14, d: 15, h: 15, c: "#1d1f22" },
-  { type: "my_egglamp", name: "Woven egg lamp", w: 9, d: 9, h: 13, c: "#e07a2c" },
-  { type: "my_wovenlamp", name: "Woven floor lamp", w: 16, d: 16, h: 28, c: "#c79a5b" },
-  { type: "my_pleatlamp", name: "Pleated floor lamp", w: 13, d: 13, h: 58, c: "#f1ead8" },
+  { type: "my_egglamp", name: "BÖJA woven lamp", w: 10, d: 10, h: 17, c: "#e0893c" },
+  { type: "my_wovenlamp", name: "KNIXHULT woven floor lamp", w: 18, d: 18, h: 26, c: "#d08a48" },
+  { type: "my_pleatlamp", name: "ÖKENSAND pleated lamp", w: 12, d: 12, h: 63, c: "#f1ead8" },
   { type: "my_jug", name: "Glass jug", w: 13, d: 13, h: 22, c: "#cfe3e6" },
   { type: "my_cornershelf", name: "Corner wall shelf", w: 12, d: 12, h: 46, c: "#3a2f28" },
   { type: "my_whiteshelf", name: "White open shelf", w: 48, d: 13, h: 40, c: "#ecebe6" },
   { type: "my_hangplant", name: "Hanging plant", w: 14, d: 14, h: 30, c: "#4f7a3c" },
-  { type: "my_alexdesk", name: "Desk with drawers", w: 55, d: 24, h: 29, c: "#b8925e" },
-  { type: "my_crateshelf", name: "Shelf tower with crates", w: 24, d: 15, h: 74, c: "#2a2a2c" },
+  { type: "my_alexdesk", name: "Desk with ALEX drawers", w: 59, d: 29.5, h: 29, c: "#c89a5c" },
+  { type: "my_crateshelf", name: "VEBERÖD shelf tower", w: 16.1, d: 11.8, h: 78.7, c: "#7c7a74" },
   { type: "my_droptable", name: "Round drop-leaf table", w: 36, d: 36, h: 29, c: "#5a3a24" },
   { type: "my_windsor", name: "Windsor chair", w: 19, d: 21, h: 36, c: "#4a3626" },
   { type: "my_scratcher", name: "Cactus scratching post", w: 16, d: 16, h: 30, c: "#7fa05a" },
@@ -531,6 +532,15 @@ const LIB = [
   { type: "my_hamper", name: "3-bag hamper", w: 30, d: 14, h: 26, c: "#e9e6df" },
   { type: "my_catperch", name: "Wall cat perch", w: 14, d: 14, h: 38, c: "#e3d3a8" },
   { type: "my_plantstand", name: "Bamboo plant stand", w: 30, d: 12, h: 42, c: "#8a5a36" },
+  { g: "Seen in the Dec 29 photos" },
+  { type: "my_kallax", name: "Kallax 1×4", w: 58, d: 15.4, h: 16.5, c: "#d8c4a0", ins: "spmg" },
+  { type: "my_kallax", name: "Kallax 2×4", w: 58, d: 15.4, h: 30.3, c: "#aeb1b1", c2: "#cdb48a", ins: "bmdsbbkc" },
+  { type: "my_lantern", name: "Candle (white lantern)", w: 7, d: 5, h: 10, c: "#f1efe8" },
+  { type: "my_tvconsole", name: "Fluted media console", w: 72, d: 16, h: 20, c: "#4a2f24" },
+  { type: "my_spkstand", name: "Speaker on a stand", w: 8, d: 11, h: 39, c: "#1d1f22" },
+  { type: "my_wallspk", name: "Wall speaker", w: 5.5, d: 5, h: 9, e: 60, c: "#1d1f22" },
+  { type: "my_block", name: "Plain block", w: 15, d: 15, h: 9, c: "#1d1f22" },
+  { type: "my_deskchair", name: "Mesh-back desk chair", w: 26, d: 25, h: 40, c: "#8a7362" },
   { g: "Seating (generic)" },
   { type: "sofa", name: "Sofa", w: 84, d: 38, h: 34, c: "#5f7f8c" },
   { type: "sectional", name: "Sectional", w: 108, d: 59, h: 34, c: "#2f5f63" },
@@ -576,14 +586,14 @@ const LIB = [
   { type: "tub", name: "Bathtub", w: 60, d: 30, h: 22, c: "#f4f4f2" },
 ];
 const LIBT = Object.fromEntries(LIB.filter((l) => l.type).map((l) => [l.type, l]));
-const LS_CUR = "stimcastle.current.v7", LS_PREV = "stimcastle.current.v6", LS_OLD = "stimcastle.current.v5", LS_SAVED = "stimcastle.layouts";
+const LS_CUR = "stimcastle.current.v8", LS_V7 = "stimcastle.current.v7", LS_PREV = "stimcastle.current.v6", LS_OLD = "stimcastle.current.v5", LS_SAVED = "stimcastle.layouts";
 const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 let uid = 1;
 const mk = (t, x, z, rot = 0, over = {}) => {
   const b = LIBT[t] || LIBT.box;
-  return { id: uid++, cat: "added", type: t, name: b.name, w: b.w, d: b.d, h: b.h, e: b.e || 0, x, z, rot, c: b.c, ...(b.c2 ? { c2: b.c2 } : {}), ...over };
+  return { id: uid++, cat: "added", type: t, name: b.name, w: b.w, d: b.d, h: b.h, e: b.e || 0, x, z, rot, c: b.c, ...(b.c2 ? { c2: b.c2 } : {}), ...(b.ins ? { ins: b.ins } : {}), ...over };
 };
 const isRug = (i) => i.type === "rug" || i.type === "my_rug";
 const myRugs = () => [
@@ -594,49 +604,56 @@ const myRugs = () => [
 const cur = (t, name, x, z, rot, w, d, h, c, over = {}) => mk(t, x, z, rot, { cat: "current", name, w, d, h, c, ...over });
 const fix = (t, name, x, z, rot, w, d, h, c) => mk(t, x, z, rot, { cat: "fixed", name, w, d, h, c });
 const idea = (t, name, x, z, rot, over = {}) => mk(t, x, z, rot, { cat: "idea", name, ...over });
-// Placed from Peter's Nov 14 photos (22 of them, every room). Sizes are typical for each piece or carried over from the
+// Placed from Peter's Nov 14 photos (22 of them, every room); the living room and office were redone from his Dec 29 photos. Sizes are typical for each piece or carried over from the
 // Oct 18 scan; spots are estimated from the photos, so names ending in (≈) mark the placements most worth a nudge.
 const example = () => ({
   room: { w: 14.8, d: 20.2, h: 9.2 },
-  proj: { size: 120, top: 8, zoom: 0.5, show: true, down: true },
+  proj: { size: 120, top: 8, zoom: 0.5, show: true, down: false },
   showIdeas: true,
   items: [
     ...myRugs(),
     // Living room: TV wall (z = 0), bedroom-side wall on the left (x = -7.46), balcony glass on the right.
-    mk("tv", 0.1, 0.25, 0, { cat: "current" }),
-    cur("box", "Long flat box under the TV (≈)", 0.1, 0.45, 0, 84, 6, 18, "#c4a272"),
-    cur("speaker", "Center speaker", 0.1, 0.5, 0, 16, 7, 6, "#1d1f22", { e: 18 }),
-    cur("speaker", "Left speaker (≈)", -1.9, 1.7, 0, 9, 10, 15, "#1d1f22"),
-    cur("my_records", "Record crate (≈)", -2.9, 1.5, 0, 15, 13, 13, "#6b4a32"),
-    cur("my_pouf", "Teal velvet stool", 2.9, 1.2, 0, 15, 15, 18, "#1f5a5c"),
-    cur("speaker", "Right speaker", 2.9, 1.2, 0, 9, 10, 15, "#1d1f22", { e: 18 }),
-    cur("my_media", "Turntable stand + receiver", 4.6, 1.0, 0, 26, 17, 25, "#1d1f22"),
-    cur("my_wovenlamp", "Woven floor lamp", 6.5, 3.4, 0, 16, 16, 28, "#c79a5b"),
+    mk("tv", 0.1, 0.25, 0, { cat: "current", e: 31 }),
+    cur("my_block", "TV cord cover", 0.1, 0.1, 0, 12, 1.5, 11, "#ecebe6", { e: 20 }),
+    cur("my_tvconsole", "Fluted media console", 0.1, 0.85, 0, 72, 16, 20, "#4a2f24"),
+    cur("speaker", "Center speaker", 0.1, 0.7, 0, 16, 7, 6, "#1d1f22", { e: 20 }),
+    cur("my_spkstand", "Left speaker on its stand", -4.9, 1.5, 343, 8, 11, 39, "#1d1f22"),
+    cur("my_records", "Record crate", -3.75, 1.3, 0, 15, 13, 13, "#6b4a32"),
+    cur("my_spkstand", "Right speaker on its stand", 4.0, 1.5, 17, 8, 11, 39, "#1d1f22"),
+    cur("my_media", "Turntable stand + receiver", 5.35, 1.1, 0, 24, 17, 24, "#1d1f22"),
+    cur("my_wovenlamp", "KNIXHULT woven floor lamp", 6.6, 2.5, 0, 18, 18, 26, "#d08a48"),
+    cur("my_pouf", "Teal velvet stool", 6.2, 4.5, 0, 15, 15, 18, "#1f5a5c"),
     cur("my_hangplant", "Hanging plant by the glass", 6.6, 1.6, 0, 14, 14, 30, "#4f7a3c", { e: 54 }),
     cur("my_cornershelf", "Corner wall shelf", -6.75, 0.55, 0, 12, 12, 46, "#3a2f28", { e: 50 }),
-    cur("my_jug", "Glass jug", -6.55, 1.3, 0, 13, 13, 22, "#cfe3e6"),
-    cur("my_sub", "Subwoofer (≈)", -6.5, 2.8, 0, 14, 15, 15, "#1d1f22"),
-    cur("my_egglamp", "Woven egg lamp", -6.5, 2.8, 0, 9, 9, 13, "#e07a2c", { e: 15 }),
-    cur("my_cubby", "Low cubby bookcase", -6.62, 5.9, 270, 58, 15, 30, "#c9b38c"),
-    cur("my_sectional", "Teal sectional", -1.0, 10.0, 180, 106, 58, 32, "#2c5a60"),
-    cur("my_trunk", "Black trunk", -3.6, 6.75, 0, 34, 19, 18, "#1f1c1a"),
-    cur("my_coffee", "Oval coffee table", 1.6, 7.1, 12, 54, 27, 17, "#a5523e"),
-    cur("console", "Long console behind the sofa (≈)", -1.0, 13.05, 0, 84, 15, 30, "#d8d6d0"),
-    cur("my_pleatlamp", "Pleated floor lamp", 3.9, 13.3, 0, 13, 13, 58, "#f1ead8"),
-    cur("my_whiteshelf", "White open shelf (over the AC grille)", 6.9, 10.7, 90, 48, 13, 40, "#ecebe6"),
+    cur("my_block", "Black stand under the jug", -6.6, 1.35, 0, 15, 15, 9, "#1d1f22"),
+    cur("my_jug", "Glass jug", -6.6, 1.35, 0, 13, 13, 20, "#cfe3e6", { e: 9 }),
+    cur("my_sub", "Subwoofer", -6.6, 3.0, 270, 16, 14, 15, "#1d1f22"),
+    cur("my_egglamp", "BÖJA woven lamp", -6.6, 3.0, 0, 10, 10, 17, "#e0893c", { e: 15 }),
+    // The two Kallax units. "ins" is one letter per cube, top row first, left to right as you face the unit (see KX).
+    cur("my_kallax", "Kallax 1×4 by the wall", -6.78, 6.4, 270, 58, 15.4, 16.5, "#d8c4a0", { ins: "spmg" }),
+    cur("my_wallspk", "Left surround speaker", -7.3, 11.3, 270, 5.5, 5, 66, "#1d1f22"),
+    cur("my_sectional", "Teal sectional", 0.0, 10.0, 180, 106, 58, 32, "#2c5a60"),
+    cur("my_coffee", "Oval coffee table", 1.9, 6.9, 4, 54, 27, 17, "#a5523e"),
+    cur("my_kallax", "Kallax 2×4 behind the couch", 0.0, 13.15, 0, 58, 15.4, 30.3, "#aeb1b1", { c2: "#cdb48a", ins: "bmdsbbkc" }),
+    cur("my_lantern", "Candle (white lantern)", -0.85, 13.1, 0, 7, 5, 10, "#f1efe8", { e: 30.3 }),
+    cur("my_pleatlamp", "ÖKENSAND pleated lamp", 2.95, 13.4, 0, 12, 12, 63, "#f1ead8"),
+    cur("my_whiteshelf", "White zig-zag shelf (over the AC grille)", 6.9, 10.7, 90, 48, 13, 40, "#ecebe6"),
+    cur("my_wallspk", "Right surround speaker", 7.12, 12.5, 90, 5.5, 5, 9, "#1d1f22", { e: 60 }),
     cur("plant", "Snake plant", 6.75, 8.3, 0, 14, 14, 30, "#3f6b3a"),
+    cur("my_scratcher", "Cactus scratching post", 5.4, 8.2, 0, 16, 16, 30, "#7fa05a"),
     // Office corner under the side window
     cur("my_hangplant", "Hanging plant by the desk", 7.4, 13.6, 0, 18, 18, 30, "#4f7a3c", { e: 60 }),
-    cur("my_crateshelf", "Shelf tower with crates", 8.4, 14.6, 90, 24, 15, 74, "#2a2a2c"),
-    cur("my_alexdesk", "Desk", 8.1, 17.9, 90, 55, 24, 29, "#b8925e"),
-    cur("officechair", "Desk chair", 6.4, 18.2, 270, 25, 25, 38, "#6b5a55"),
-    cur("my_pc", "PC tower (?)", 8.5, 19.8, 90, 10, 20, 18, "#1d1f22"),
+    cur("my_crateshelf", "VEBERÖD shelf tower", 8.55, 14.45, 90, 16.1, 11.8, 78.7, "#7c7a74"),
+    cur("my_alexdesk", "Desk (beech top, ALEX drawers, KRILLE legs)", 7.87, 17.72, 90, 59, 29.5, 29, "#c89a5c"),
+    cur("my_deskchair", "Desk chair", 6.4, 18.2, 270, 26, 25, 40, "#8a7362"),
+    cur("my_pc", "PC tower", 8.3, 19.0, 90, 9, 18, 18, "#1d1f22"),
     // Dining corner and the hall by the kitchen pass-through
-    cur("my_droptable", "Round drop-leaf table (≈)", -7.2, 18.6, 0, 36, 36, 29, "#5a3a24"),
+    cur("my_droptable", "Round dining table", -7.2, 17.6, 0, 36, 36, 29, "#5a3a24"),
+    cur("my_windsor", "Windsor chair", -8.4, 19.0, 221, 19, 21, 36, "#4a3626"),
+    cur("my_windsor", "Windsor chair", -6.0, 19.0, 139, 19, 21, 36, "#4a3626"),
+    cur("my_windsor", "Windsor chair", -8.7, 16.6, 306, 19, 21, 36, "#4a3626"),
     cur("my_trash", "Trash can", -11.6, 19.8, 0, 12, 10, 26, "#5a5c5e"),
     cur("my_cooler", "Cooler", -13.3, 19.6, 180, 30, 18, 18, "#6d6f70"),
-    cur("my_windsor", "Windsor chairs (stacked)", -15.1, 19.4, 180, 19, 21, 36, "#4a3626"),
-    cur("my_scratcher", "Cactus scratching post (≈)", -16.8, 18.6, 0, 16, 16, 30, "#7fa05a"),
     cur("my_litter", "Litter-Robot", -11.9, 13.0, 0, 24, 27, 30, "#2a2c2e"),
     cur("my_plainshelf", "Closet shelves: purifier, cat food", -11.9, 12.75, 0, 24, 14, 40, "#ecebe6", { e: 32 }),
     // Entry hallway
@@ -661,18 +678,20 @@ const example = () => ({
     fix("tub", "Bathtub", -22.23, 7.95, 0, 54, 30, 22, "#f4f4f2"),
     fix("toilet", "Toilet", -23.35, 11.55, 270, 18, 28, 30, "#f4f4f2"),
     fix("sink", "Vanity", -23.68, 14.08, 270, 36, 20, 34, "#eceae4"),
-    idea("tvstand", "TV console (idea)", 0.1, 1.2, 0),
   ],
 });
 let S = lsGet(LS_CUR), keptOld = false;
 if (!S) {
   // First visit after the photo update: start from the photo layout, and file the previous arrangement under Layouts.
   const saved = lsGet(LS_SAVED) || {};
-  [[LS_PREV, "Before the photo update"], [LS_OLD, "Before the photo update (older)"]].forEach(([k, nm]) => { const old = lsGet(k); if (old && Array.isArray(old.items) && !saved[nm]) { saved[nm] = old; keptOld = true; } });
+  [[LS_V7, "Before the Dec 29 photo update"], [LS_PREV, "Before the photo update"], [LS_OLD, "Before the photo update (older)"]].forEach(([k, nm]) => { const old = lsGet(k); if (old && Array.isArray(old.items) && !saved[nm]) { saved[nm] = old; keptOld = true; } });
   if (keptOld) lsSet(LS_SAVED, saved);
   S = example();
 }
 S.items.forEach((i) => { uid = Math.max(uid, i.id + 1); });
+// Dec 29 lamp photos: a lamp still at its first guessed size and name takes the real IKEA one (once; anything resized or renamed is left alone).
+if (!S.lampFix) { const F = { my_egglamp: [9, 9, 13, 10, 10, 17, "Woven egg lamp", "BÖJA woven lamp"], my_wovenlamp: [16, 16, 30, 18, 18, 26, "Woven floor lamp", "KNIXHULT woven floor lamp"], my_pleatlamp: [13, 13, 58, 12, 12, 63, "Pleated floor lamp", "ÖKENSAND pleated lamp"] };
+  S.items.forEach((i) => { const f = F[i.type]; if (!f) return; if (i.w === f[0] && i.d === f[1] && i.h === f[2]) { i.w = f[3]; i.d = f[4]; i.h = f[5]; } if (i.name === f[6]) i.name = f[7]; }); S.lampFix = 1; }
 // Layouts from before walls were editable carry no walls, so they get the cleaned-up scan walls.
 function withShell(v) {
   if (!Array.isArray(v.walls)) v.walls = JSON.parse(JSON.stringify(DEFAULT_WALLS));
@@ -1097,10 +1116,10 @@ function bMySectional(g, W, D, H, c) {
 }
 function bMyCoffee(g, W, D, H, c) {
   // Oval table with a red marble-look top on dark tapered legs (54″ × 27″, 17″ high).
-  const legC = "#2a2220", top = P(g, cyl(1, 1, 0.13, 28), c, 0, H - 0.065, 0, { edge: false, flat: true }); top.scale.set(W / 2, 1, D / 2);
+  const legC = "#4a2c1e", top = P(g, cyl(1, 1, 0.13, 28), c, 0, H - 0.065, 0, { edge: false, flat: true }); top.scale.set(W / 2, 1, D / 2);
   const rim = P(g, cyl(1, 1, 0.06, 28), shade(c, 0.6), 0, H - 0.16, 0, { edge: false }); rim.scale.set(W / 2 - 0.06, 1, D / 2 - 0.06);
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => P(g, cyl(0.07, 0.04, H - 0.19, 6), legC, sx * W * 0.32, (H - 0.19) / 2, sz * D * 0.24, { edge: false, rz: sx * 0.08, rx: -sz * 0.08 }));
-  const shelf = P(g, cyl(1, 1, 0.05, 24), legC, 0, H * 0.25, 0, { edge: false }); shelf.scale.set(W * 0.34, 1, D * 0.26);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => P(g, cyl(0.09, 0.04, H - 0.19, 6), legC, sx * W * 0.36, (H - 0.19) / 2, sz * D * 0.24, { edge: false, rz: sx * 0.08, rx: -sz * 0.08 }));
+  const apron = P(g, cyl(1, 1, 0.16, 28), legC, 0, H - 0.21, 0, { edge: false }); apron.scale.set(W / 2 - 0.02, 1, D / 2 - 0.02);
 }
 function bMyCubby(g, W, D, H, c) {
   // Low open-cubby bookcase, books in the bottom row (the one behind the sofa).
@@ -1344,9 +1363,188 @@ function bMyPlantStand(g, W, D, H, c) {
   [0.25, 0.5, 0.75, 0.98].forEach((y, i) => [-0.3, 0.3].forEach((f) => P(g, box(W * 0.38, 0.05, D), c, f * W, H * y - (i % 2) * 0.25, 0)));
   P(g, new THREE.IcosahedronGeometry(0.22, 0), "#e3c234", 0.05, H * 0.25 + 0.25, 0, { flat: true, edge: false });
 }
+// ---------- Dec 29 photo update: Kallax units with their inserts, the Candle lantern, and closer living-room and office models ----------
+// A Kallax insert per cell, written top row first, left to right as you face the unit: one letter each.
+const KX = { o: "Open", s: "Open + shelf", b: "Books", p: "Pegboard door", m: "Mirror door", g: "Glass door", d: "2 drawers", w: "White door", n: "Black door", k: "Wicker basket", c: "Cat house" };
+const kxGrid = (it) => ({ rows: Math.max(1, Math.round((it.h / 12 - 0.15) / 1.2)), cols: Math.max(1, Math.round((it.w / 12 - 0.15) / 1.2)) });
+function bMyKallax(g, W, D, H, c, it) {
+  const { rows, cols } = kxGrid(it), to = 0.125, ti = 0.05, cw = (W - 2 * to - (cols - 1) * ti) / cols, ch = (H - 2 * to - (rows - 1) * ti) / rows;
+  const ins = String(it.ins || "").padEnd(rows * cols, "o"), ec = it.c2;
+  [[0, H - to / 2, W, to], [0, to / 2, W, to]].forEach(([x, y, w, h]) => P(g, box(w, h, D), c, x, y, 0));
+  [-1, 1].forEach((s) => P(g, box(to, H - 2 * to, D), c, s * (W / 2 - to / 2), H / 2, 0));
+  for (let i = 1; i < cols; i++) P(g, box(ti, H - 2 * to, D - 0.02), c, -W / 2 + to + i * (cw + ti) - ti / 2, H / 2, 0, { edge: false });
+  for (let j = 1; j < rows; j++) P(g, box(W - 2 * to, ti, D - 0.02), c, 0, to + j * (ch + ti) - ti / 2, 0, { edge: false });
+  if (ec) [-1, 1].forEach((sz) => { // raw wood edging showing on the front and back faces
+    [H - to / 2, to / 2].forEach((y) => P(g, box(W, to, 0.012), ec, 0, y, sz * (D / 2 + 0.004), { edge: false, shadow: false }));
+    [-1, 1].forEach((s) => P(g, box(to, H - 2 * to, 0.012), ec, s * (W / 2 - to / 2), H / 2, sz * (D / 2 + 0.004), { edge: false, shadow: false }));
+  });
+  const zf = D / 2 - 0.03, white = "#f1efe9", knob = (x, y, kc) => P(g, cyl(0.03, 0.03, 0.06, 8), kc, x, y, zf + 0.05, { rx: Math.PI / 2, edge: false, shadow: false });
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    const k = ins[r * cols + q], x = -W / 2 + to + q * (cw + ti) + cw / 2, y0 = H - to - r * (ch + ti) - ch, y = y0 + ch / 2;
+    if (k === "s") P(g, box(cw, 0.04, D - 0.1), c, x, y, 0, { edge: false });
+    else if (k === "b") { const bc = ["#7a3b2e", "#2f4f6b", "#c9a14a", "#41634a", "#3a2a22", "#d8d2c4", "#5a2f2a"]; let bx = x - cw / 2 + 0.04; while (bx < x + cw / 2 - 0.16) { const bw = 0.08 + rnd() * 0.08, bh = ch * (0.68 + rnd() * 0.22); P(g, box(bw, bh, D * 0.6), bc[Math.floor(rnd() * bc.length)], bx + bw / 2, y0 + bh / 2, 0.05, { edge: false, shadow: false }); bx += bw + 0.012; } }
+    else if (k === "p") { P(g, box(cw - 0.02, ch - 0.02, 0.04), white, x, y, zf); for (let a = 0; a < 5; a++) for (let b2 = 0; b2 < 5; b2++) P(g, box(0.035, 0.07, 0.01), "#2b2d30", x + (a - 2) * cw * 0.17 + (b2 % 2 ? cw * 0.04 : -cw * 0.04), y + (b2 - 2) * ch * 0.17, zf + 0.021, { edge: false, shadow: false }); }
+    else if (k === "m") { P(g, box(cw - 0.02, ch - 0.02, 0.04), "#7f8a8e", x, y, zf); P(g, box(cw - 0.08, ch - 0.08, 0.01), "#cfdadd", x, y, zf + 0.022, { edge: false, shadow: false, emissive: 0x39464a }); knob(x + cw / 2 - 0.1, y, "#e8eaea"); }
+    else if (k === "g") { P(g, box(cw - 0.02, ch - 0.02, 0.03), "#bfe0e6", x, y, zf, { op: 0.28, shadow: false }); P(g, box(cw - 0.04, 0.02, D - 0.2), "#bfe0e6", x, y, 0, { op: 0.35, edge: false, shadow: false }); [-1, 1].forEach((s) => knob(x + cw / 2 - 0.08, y + s * ch * 0.32, "#c8ccce")); }
+    else if (k === "d") { P(g, box(cw, ch, D - 0.08), white, x, y, -0.02, { edge: false }); [-1, 1].forEach((s) => { P(g, box(cw - 0.03, ch / 2 - 0.03, 0.04), white, x, y + s * ch / 4, zf); P(g, box(cw * 0.5, 0.03, 0.012), "#b9b6ae", x, y + s * ch / 4 + ch / 4 - 0.06, zf + 0.02, { edge: false, shadow: false }); }); }
+    else if (k === "w" || k === "n") { const dc = k === "w" ? white : "#232527"; P(g, box(cw - 0.02, ch - 0.02, 0.04), dc, x, y, zf); knob(x + cw / 2 - 0.1, y, k === "w" ? "#b9b6ae" : "#8d9296"); }
+    else if (k === "k") { P(g, box(cw - 0.06, ch - 0.1, D - 0.1), "#c9a468", x, y - 0.03, 0.02); for (let a = 1; a < 5; a++) P(g, box(cw - 0.05, 0.015, 0.012), "#a37f45", x, y0 + a * (ch - 0.1) / 5, D / 2 - 0.02, { edge: false, shadow: false }); P(g, box(cw * 0.3, 0.07, 0.014), "#3a2a1c", x, y + ch * 0.3, D / 2 - 0.02, { edge: false, shadow: false }); }
+    else if (k === "c") { P(g, box(cw, ch, D - 0.08), white, x, y, -0.02, { edge: false }); P(g, box(cw - 0.02, ch - 0.02, 0.04), white, x, y, zf); const hc = "#3b3a3d", hr = ch * 0.27; P(g, cyl(hr, hr, 0.012, 18), hc, x, y - ch * 0.08, zf + 0.022, { rx: Math.PI / 2, edge: false, shadow: false }); [-1, 1].forEach((s) => P(g, cyl(hr * 0.5, hr * 0.5, 0.012, 3), hc, x + s * hr * 0.62, y - ch * 0.08 + hr * 0.78, zf + 0.022, { rx: Math.PI / 2, ry: 0, edge: false, shadow: false })); }
+  }
+}
+function bMyLantern(g, W, D, H, c) {
+  // The Candle: a white lantern, a round drum on a foot with a lit lens on the front, a neck and a carry handle on top.
+  const r = Math.min(W / 2, H * 0.36), cy = 0.05 + r;
+  P(g, cyl(r * 0.8, r * 0.9, 0.05, 16), c, 0, 0.025, 0, { edge: false, flat: true });
+  P(g, cyl(r, r, D * 0.8, 20), c, 0, cy, 0, { rx: Math.PI / 2, edge: false });
+  P(g, cyl(r * 0.78, r * 0.78, 0.02, 20), "#fff1cf", 0, cy, D * 0.4 + 0.006, { rx: Math.PI / 2, edge: false, shadow: false, emissive: 0xffc46a });
+  P(g, cyl(r * 0.3, r * 0.42, H - cy - r, 12), c, 0, cy + r + (H - cy - r) / 2 - 0.02, 0, { edge: false });
+  P(g, new THREE.TorusGeometry(r * 0.45, 0.012, 5, 14, Math.PI), "#d9d6cd", 0, H - 0.03, 0, { edge: false, shadow: false });
+}
+function bMyTvConsole(g, W, D, H, c) {
+  // Dark walnut media console with rounded ends, a fluted front, two brass pulls and one open bay.
+  const foot = 0.12, bh = H - foot - 0.07, mid = W - D, dark = shade(c, 0.72);
+  P(g, box(mid - 0.2, foot, D - 0.3), dark, 0, foot / 2, 0, { edge: false });
+  P(g, box(mid, bh, D), c, 0, foot + bh / 2, 0, { edge: false });
+  [-1, 1].forEach((s) => P(g, cyl(D / 2, D / 2, bh, 18), c, s * mid / 2, foot + bh / 2, 0, { edge: false }));
+  const top = P(g, box(mid, 0.07, D + 0.06), shade(c, 1.1), 0, H - 0.035, 0, { edge: false });
+  [-1, 1].forEach((s) => P(g, cyl(D / 2 + 0.03, D / 2 + 0.03, 0.07, 18), shade(c, 1.1), s * mid / 2, H - 0.035, 0, { edge: false }));
+  const bay = W * 0.2, bw = W * 0.085;
+  for (let x = -mid / 2; x <= mid / 2 + 0.001; x += 0.11) if (Math.abs(x - bay) > bw / 2 + 0.03) P(g, box(0.03, bh - 0.06, 0.02), dark, x, foot + bh / 2, D / 2 + 0.008, { edge: false, shadow: false });
+  [-1, 1].forEach((s) => { for (let i = 1; i < 6; i++) { const a = (i / 6) * Math.PI / 2; P(g, box(0.03, bh - 0.06, 0.02), dark, s * (mid / 2 + Math.sin(a) * (D / 2 + 0.006)), foot + bh / 2, Math.cos(a) * (D / 2 + 0.006), { ry: s * a, edge: false, shadow: false }); } });
+  P(g, box(bw, bh - 0.1, 0.03), "#17110e", bay, foot + bh / 2, D / 2 + 0.004, { edge: false, shadow: false });
+  P(g, box(bw, 0.03, 0.04), c, bay, foot + bh / 2, D / 2 + 0.012, { edge: false, shadow: false });
+  [-0.05, 0.05].forEach((x) => P(g, box(0.025, bh * 0.3, 0.035), "#c9a24a", -W * 0.1 + x, foot + bh * 0.55, D / 2 + 0.035, { edge: false, shadow: false }));
+}
+function bMySpkStand(g, W, D, H, c) {
+  // Bookshelf speaker on a white stand: plate, square column, top plate, then the speaker with its copper cone.
+  const sh = Math.min(1.22, H * 0.4), st = H - sh, white = "#ecebe6";
+  P(g, box(W * 1.25, 0.06, D * 1.15), white, 0, 0.03, 0);
+  P(g, box(0.33, st - 0.1, 0.4), white, 0, 0.06 + (st - 0.1) / 2, 0);
+  P(g, box(W * 0.9, 0.04, D * 0.9), white, 0, st - 0.02, 0, { edge: false });
+  P(g, box(W, sh, D), c, 0, st + sh / 2, 0);
+  P(g, cyl(W * 0.33, W * 0.33, 0.03, 16), "#b87343", 0, st + sh * 0.36, D / 2 + 0.012, { rx: Math.PI / 2, edge: false, shadow: false });
+  P(g, box(W * 0.5, W * 0.32, 0.02), "#111214", 0, st + sh * 0.8, D / 2 + 0.008, { edge: false, shadow: false });
+}
+function bMyWallSpk(g, W, D, H, c) {
+  // Small surround speaker hung on the wall (back = local -z). Given a full height, a white cord cover runs down to the floor.
+  const sh = Math.min(H, 0.75);
+  if (H > 2) P(g, box(0.14, H - sh, 0.05), "#ecebe6", 0, (H - sh) / 2, -D / 2 + 0.03, { edge: false });
+  P(g, box(W, sh, D * 0.85), c, 0, H - sh / 2, D * 0.07);
+  P(g, cyl(W * 0.3, W * 0.3, 0.02, 12), shade(c, 1.7), 0, H - sh * 0.58, D / 2 + 0.008, { rx: Math.PI / 2, edge: false, shadow: false });
+}
+function bMyPleatLamp2(g, W, D, H, c) {
+  // Tall pleated paper shade, narrow at the top, standing on three short wood legs.
+  const leg = Math.min(0.55, H * 0.12);
+  [0, 1, 2].forEach((i) => { const a = (i / 3) * Math.PI * 2 + 0.5; P(g, cyl(0.03, 0.022, leg + 0.1, 6), "#d9b98a", Math.cos(a) * W * 0.36, leg / 2, Math.sin(a) * W * 0.36, { edge: false, rz: -Math.cos(a) * 0.18, rx: Math.sin(a) * 0.18 }); });
+  P(g, cyl(W * 0.3, W / 2, H - leg, 28, true), c, 0, leg + (H - leg) / 2, 0, { side: THREE.DoubleSide, emissive: 0x6a5a38, edge: false, flat: true });
+  P(g, cyl(W * 0.3, W * 0.3, 0.02, 20), c, 0, H - 0.01, 0, { edge: false, shadow: false });
+}
+function bMyDeskChair(g, W, D, H, c) {
+  // Task chair: five-star base, a padded seat, slim arms and a round mesh back in a tan frame.
+  const dark = "#2a2c2e", seat = Math.min(1.6, H * 0.5), r = W * 0.46;
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; P(g, box(W * 0.5, 0.07, 0.12), dark, Math.cos(a) * W * 0.22, 0.14, Math.sin(a) * W * 0.22, { ry: -a, edge: false }); P(g, cyl(0.09, 0.09, 0.08, 8), dark, Math.cos(a) * W * 0.45, 0.06, Math.sin(a) * W * 0.45, { rz: Math.PI / 2, ry: -a, edge: false }); }
+  P(g, cyl(0.07, 0.07, seat - 0.25, 8), dark, 0, seat / 2, 0, { edge: false });
+  const st = P(g, cyl(0.5, 0.46, 0.28, 18), c, 0, seat, D * 0.05, { flat: true, edge: false }); st.scale.set(W * 0.86, 1, D * 0.8);
+  [-1, 1].forEach((s) => { P(g, box(0.07, 0.6, 0.07), dark, s * W * 0.47, seat + 0.3, -D * 0.05, { edge: false }); P(g, box(0.16, 0.07, D * 0.42), dark, s * W * 0.47, seat + 0.62, D * 0.02, { edge: false }); });
+  P(g, box(0.14, 0.75, 0.09), dark, 0, seat + 0.3, -D * 0.4, { rx: 0.12, edge: false });
+  const cy = seat + 0.25 + r;
+  const rim = P(g, cyl(r, r, 0.14, 22), c, 0, cy, -D * 0.4, { rx: Math.PI / 2 - 0.1, edge: false }); rim.scale.set(1, 1, Math.min(1.25, (H - seat - 0.25) / (2 * r)));
+  const mesh = P(g, cyl(r * 0.8, r * 0.8, 0.16, 22), "#34302e", 0, cy, -D * 0.4, { rx: Math.PI / 2 - 0.1, edge: false, shadow: false }); mesh.scale.copy(rim.scale);
+}
+function bMyBlock(g, W, D, H, c) { P(g, box(W, H, D), c, 0, H / 2, 0); }
+function bMyMedia2(g, W, D, H, c) {
+  // Black two-tier stand: receiver on the bottom deck, an open middle shelf, turntable under a clear lid on top.
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => P(g, box(0.07, H, 0.07), c, sx * (W / 2 - 0.04), H / 2, sz * (D / 2 - 0.04), { edge: false }));
+  [0.22, H * 0.55, H - 0.04].forEach((y) => P(g, box(W, 0.06, D), c, 0, y, 0));
+  P(g, box(W * 0.84, H * 0.2, D * 0.8), "#232629", 0, 0.25 + H * 0.1, 0); P(g, cyl(0.06, 0.06, 0.03, 12), "#3a3e42", W * 0.25, 0.25 + H * 0.1, D * 0.4 + 0.012, { rx: Math.PI / 2, edge: false, shadow: false });
+  P(g, box(W * 0.74, 0.14, D * 0.86), "#5a3526", 0, H + 0.07, 0);
+  P(g, cyl(D * 0.3, D * 0.3, 0.03, 22), "#111", -W * 0.07, H + 0.155, 0, { edge: false, shadow: false });
+  P(g, box(W * 0.74, 0.2, D * 0.86), "#cfd8dc", 0, H + 0.24, 0, { op: 0.22, shadow: false });
+}
+function bMyWhiteShelf2(g, W, D, H, c) {
+  // White zig-zag shelf: three decks, each level closed by a white panel at one end and held by two chrome posts at the other.
+  const t = 0.1, ys = [0.05, H * 0.34, H * 0.67, H - t / 2];
+  ys.forEach((y) => P(g, box(W, t, D), c, 0, y, 0));
+  for (let i = 0; i < 3; i++) { const s = i % 2 ? 1 : -1, y0 = ys[i] + t / 2, y1 = ys[i + 1] - t / 2;
+    P(g, box(t, y1 - y0, D), c, s * (W / 2 - W * 0.12), (y0 + y1) / 2, 0);
+    [-1, 1].forEach((sz) => P(g, cyl(0.035, 0.035, y1 - y0, 8), "#c4c8cb", -s * (W / 2 - 0.12), (y0 + y1) / 2, sz * (D / 2 - 0.1), { edge: false })); }
+}
+function bMyCrateShelf2(g, W, D, H, c) {
+  // IKEA VEBERÖD: grey metal frame, a mesh deck on top, three wood shelves, then three pull-out wood drawers at the bottom.
+  const wood = "#d9b77c";
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => P(g, box(0.07, H, 0.07), c, sx * (W / 2 - 0.035), H / 2, sz * (D / 2 - 0.035), { edge: false }));
+  P(g, box(W, 0.04, D), c, 0, H - 0.02, 0, { op: 0.55 });
+  for (let i = -3; i <= 3; i++) P(g, box(0.012, 0.045, D), c, i * W / 7, H - 0.02, 0, { edge: false, shadow: false });
+  [0.65, 0.52, 0.39].forEach((f) => P(g, box(W - 0.1, 0.05, D - 0.04), wood, 0, H * f, 0));
+  const dh = H * 0.1;
+  for (let i = 0; i < 3; i++) { const y = H * 0.035 + dh / 2 + i * (dh + 0.06); P(g, box(W - 0.16, dh, D + 0.04), wood, 0, y, 0.03); P(g, box(W * 0.3, 0.07, 0.012), "#4a3a26", 0, y + dh * 0.12, D / 2 + 0.055, { edge: false, shadow: false }); }
+  P(g, box(W, 0.05, D), c, 0, 0.03, 0, { edge: false });
+}
+function bMyAlexDesk2(g, W, D, H, c) {
+  // Beech top on a white IKEA ALEX drawer unit (14⅛ × 22⅞ × 27½ in, local -x end) and two white KRILLE legs on casters
+  // at the other end; two monitors on a clamp arm.
+  const dw = 1.177, dd = Math.min(1.906, D), dh = Math.min(2.292, H - 0.08), top = H - dh, ax = -W / 2 + dw / 2 + 0.08, az = D / 2 - dd / 2 - 0.12, white = "#f4f3ee";
+  P(g, box(W, top, D), c, 0, H - top / 2, 0);
+  P(g, box(dw, dh, dd), K.white, ax, dh / 2, az);
+  const hs = [0.14, 0.14, 0.2, 0.2, 0.26]; let y = dh - 0.03;
+  hs.forEach((f) => { const rh = (dh - 0.1) * f / 0.94; P(g, box(dw - 0.06, rh - 0.03, 0.04), white, ax, y - rh / 2, az + dd / 2 + 0.02); P(g, box(dw * 0.42, 0.05, 0.012), "#3a3a3c", ax, y - 0.045, az + dd / 2 + 0.042, { edge: false, shadow: false }); y -= rh; });
+  [-1, 1].forEach((sz) => { const lx = W / 2 - 0.3, lz = sz * (D / 2 - 0.3);
+    P(g, cyl(0.2, 0.2, 0.02, 12), white, lx, dh - 0.01, lz, { edge: false, shadow: false });
+    [0, 1, 2].forEach((i) => { const a = (i / 3) * Math.PI * 2; P(g, cyl(0.022, 0.022, dh - 0.2, 5), white, lx + Math.cos(a) * 0.07, 0.2 + (dh - 0.2) / 2, lz + Math.sin(a) * 0.07, { edge: false, rz: Math.cos(a) * 0.055, rx: -Math.sin(a) * 0.055 }); });
+    P(g, cyl(0.09, 0.09, 0.07, 10), "#2a2c2e", lx, 0.09, lz, { rx: Math.PI / 2, edge: false }); });
+  P(g, cyl(0.04, 0.04, 1.1, 8), "#1d2023", 0.55, H + 0.55, -D / 2 + 0.15, { edge: false });
+  [[-0.35, 2.05, 1.2, 0.1], [1.3, 1.75, 1.05, -0.18]].forEach(([x, mw, mh, ry]) => { P(g, box(mw, mh, 0.08), "#1d2023", x, H + 0.4 + mh / 2, -D / 2 + 0.5, { ry }); P(g, box(mw * 0.94, mh * 0.9, 0.01), "#0c0d10", x, H + 0.4 + mh / 2, -D / 2 + 0.546, { ry, edge: false, shadow: false }); });
+}
+// ---- Dec 29 lamp + couch photos: the real IKEA lamps, and the sectional with nothing left on it ----
+const lathe = (pts, n = 16) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
+function weave(g, pts, c, n) { const m = new THREE.Mesh(lathe(pts, n), new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: 0.45 })); m.scale.set(1.012, 1, 1.012); g.add(m); }
+function bMyEggLamp2(g, W, D, H, c) {
+  // IKEA BÖJA table lamp: a woven bamboo egg, open at the top, on a small nickel foot.
+  const r = W / 2, y0 = 0.09, h = H - y0, pts = [[0.36, 0], [0.68, 0.13], [0.9, 0.33], [1, 0.55], [0.96, 0.74], [0.8, 0.9], [0.6, 1]].map(([a, b]) => [a * r, y0 + b * h]);
+  P(g, cyl(r * 0.36, r * 0.44, y0, 14), "#b9bcc2", 0, y0 / 2, 0, { edge: false });
+  P(g, lathe(pts, 18), c, 0, 0, 0, { edge: false, side: THREE.DoubleSide, emissive: 0x8a3a10, op: 0.9 }); weave(g, pts, "#7a4a22", 12);
+}
+function bMyWovenLamp2(g, W, D, H, c) {
+  // IKEA KNIXHULT floor lamp: a woven bamboo basket shade, wider at the bottom, held just off the floor by a crossed bamboo frame.
+  const r = W / 2, y0 = H * 0.1, pts = [[0.93, 0], [0.92, 0.3], [0.85, 0.58], [0.74, 0.8], [0.58, 0.93], [0.4, 0.97]].map(([a, b]) => [a * r, y0 + b * (H - y0)]);
+  P(g, lathe(pts, 18), c, 0, 0, 0, { edge: false, side: THREE.DoubleSide, emissive: 0x7a3a10, op: 0.9 }); weave(g, pts, "#6f4520", 14);
+  const wood = "#b98a52", bar = (x0, yA, z0, x1, yB, z1) => { const a = new THREE.Vector3(x0, yA, z0), b = new THREE.Vector3(x1, yB, z1), m = P(g, cyl(0.022, 0.022, a.distanceTo(b), 6), wood, 0, 0, 0, { edge: false });
+    m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); };
+  for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.4, cx = Math.cos(a), sz = Math.sin(a);
+    bar(cx * r, 0, sz * r, cx * r * 0.86, H * 0.68, sz * r * 0.86); bar(cx * r * 0.86, H * 0.68, sz * r * 0.86, cx * r * 0.5, H * 0.97, sz * r * 0.5); bar(cx * r * 0.5, H * 0.97, sz * r * 0.5, 0, H, 0); }
+}
+function bMyPleatLamp3(g, W, D, H, c) {
+  // IKEA ÖKENSAND floor lamp: one tall pleated shade, a little narrower at the top, rounded at the bottom, on three short wood legs.
+  // Three bulbs sit stacked inside, so it lights in three zones; only the bottom two have bulbs.
+  const leg = Math.min(0.9, H * 0.17), rb = W / 2, rt = W * 0.34, sh = H - leg, zh = sh / 3;
+  [0, 1, 2].forEach((i) => { const a = (i / 3) * Math.PI * 2 + 0.5, m = P(g, cyl(0.035, 0.028, leg + 0.25, 6), "#c9a36b", Math.cos(a) * W * 0.42, leg / 2 + 0.05, Math.sin(a) * W * 0.42, { edge: false }); m.rotation.z = -Math.cos(a) * 0.3; m.rotation.x = Math.sin(a) * 0.3; });
+  [0x7a6840, 0x7a6840, 0x2c261a].forEach((em, i) => { const r0 = rb + (rt - rb) * (i / 3), r1 = rb + (rt - rb) * ((i + 1) / 3);
+    P(g, cyl(r1, r0, zh, 30, true), c, 0, leg + zh * (i + 0.5), 0, { side: THREE.DoubleSide, emissive: em, edge: false, flat: true }); });
+  P(g, cyl(rb, rb * 0.8, 0.06, 24), c, 0, leg - 0.03, 0, { edge: false, emissive: 0x7a6840 });
+  P(g, cyl(rt, rt, 0.02, 24), shade(c, 0.9), 0, H - 0.01, 0, { edge: false, shadow: false });
+}
+function bMySectional2(g, W, D, H, c) {
+  // Teal corduroy sectional with nothing left on it: wide low arms, two seat cushions and the long chaise cushion (local +x end),
+  // three loose back cushions, and one mustard pillow at each end.
+  const c2 = shade(c, 1.12), c3 = shade(c, 0.8), seatH = H * 0.53, armH = H * 0.66, armW = Math.min(0.85, W * 0.09), baseH = seatH - H * 0.15;
+  const mainD = D * 0.6, backD = Math.min(0.7, mainD * 0.22), chW = W * 0.34, zBack = -D / 2, innerW = W - armW * 2, chX = W / 2 - armW - chW / 2, runW = innerW - chW, cushH = H * 0.16;
+  P(g, box(W, H * 0.8, backD), c, 0, H * 0.4, zBack + backD / 2);
+  [-1, 1].forEach((s) => P(g, box(armW, armH, mainD), c, s * (W / 2 - armW / 2), armH / 2, zBack + mainD / 2));
+  P(g, box(runW, baseH, mainD - backD), c3, -innerW / 2 + runW / 2, baseH / 2, zBack + backD + (mainD - backD) / 2);
+  P(g, box(chW, baseH, D - backD), c3, chX, baseH / 2, zBack + backD + (D - backD) / 2);
+  const cw = runW / 2, sd = mainD - backD + 0.06;
+  for (let i = 0; i < 2; i++) P(g, box(cw - 0.05, cushH, sd), c2, -innerW / 2 + cw * (i + 0.5), baseH + cushH / 2, zBack + backD + sd / 2);
+  P(g, box(chW - 0.05, cushH, D - backD + 0.04), c2, chX, baseH + cushH / 2, zBack + backD + (D - backD + 0.04) / 2);
+  [[-innerW / 2 + cw * 0.5, cw], [-innerW / 2 + cw * 1.5, cw], [chX, chW]].forEach(([x, w]) => P(g, box(w - 0.08, H * 0.46, 0.55), c2, x, baseH + cushH + H * 0.2, zBack + backD + 0.24, { rx: -0.16 }));
+  [[-innerW / 2 + 0.75, 0.3], [chX + chW / 2 - 0.75, -0.3]].forEach(([x, ry]) => P(g, box(1.35, 1.3, 0.4), K.mustard, x, baseH + cushH + 0.62, zBack + backD + 0.72, { ry, rx: -0.3, flat: true }));
+}
+
 const BUILD = { sofa: bSofa, sectional: bSectional, chair: bChair, dchair: bDchair, officechair: bOfficechair, cushion: bCushion, coffee: bTable, dining: bTable, oval: bOval, rtable: bRtable, desk: bDesk, console: bConsole, nightstand: bNightstand, shelf: bShelf, cabinet: bCabinet, dresser: bDresser, tvstand: bTvstand, cart: bCart, rack: bRack, box: bBox, basket: bBasket, laundry: bBasket, bed: bBed, rug: bRug, lamp: bLamp, plant: bPlant, tv: bTv, monitor: bMonitor, pc: bPc, speaker: bSpeaker, receiver: bReceiver, fridge: bFridge, stove: bStove, counter: bCounter, sink: bSink, toilet: bToilet, tub: bTub,
   my_sectional: bMySectional, my_coffee: bMyCoffee, my_cubby: bMyCubby, my_boxtop: bMyBoxTop, my_console: bMyConsole, my_sidelamp: bMySideLamp, my_stool: bMyStool, my_pad: bMyPad, my_pillows: bMyPillows, my_runner: bMyRunner, my_rug: bMyRug, my_pc: bMyPC, my_foldchair: bMyFoldChair, my_wireshelf: bMyWireShelf, my_cooler: bMyCooler, my_woodchair: bMyWoodChair, my_boxes: bMyBoxes, my_flat: bMyFlat, my_palm: bMyPalm, my_bed: bMyBed, my_ottoman: bMyOttoman, my_crate: bMyCrate, my_bag: bMyBag, my_helmet: bMyHelmet, my_plainshelf: bMyPlainShelf,
-  my_trunk: bMyTrunk, my_pouf: bMyPouf, my_media: bMyMedia, my_records: bMyRecords, my_sub: bMySub, my_egglamp: bMyEggLamp, my_wovenlamp: bMyWovenLamp, my_pleatlamp: bMyPleatLamp, my_jug: bMyJug, my_cornershelf: bMyCornerShelf, my_whiteshelf: bMyWhiteShelf, my_hangplant: bMyHangPlant, my_alexdesk: bMyAlexDesk, my_crateshelf: bMyCrateShelf, my_droptable: bMyDropTable, my_windsor: bMyWindsor, my_scratcher: bMyScratcher, my_litter: bMyLitter, my_trash: bMyTrash, my_bedhb: bMyBedHB, my_tallchest: bMyTallChest, my_hamper: bMyHamper, my_catperch: bMyCatPerch, my_plantstand: bMyPlantStand };
+  my_trunk: bMyTrunk, my_pouf: bMyPouf, my_media: bMyMedia, my_records: bMyRecords, my_sub: bMySub, my_egglamp: bMyEggLamp, my_wovenlamp: bMyWovenLamp, my_pleatlamp: bMyPleatLamp, my_jug: bMyJug, my_cornershelf: bMyCornerShelf, my_whiteshelf: bMyWhiteShelf, my_hangplant: bMyHangPlant, my_alexdesk: bMyAlexDesk, my_crateshelf: bMyCrateShelf, my_droptable: bMyDropTable, my_windsor: bMyWindsor, my_scratcher: bMyScratcher, my_litter: bMyLitter, my_trash: bMyTrash, my_bedhb: bMyBedHB, my_tallchest: bMyTallChest, my_hamper: bMyHamper, my_catperch: bMyCatPerch, my_plantstand: bMyPlantStand,
+  my_kallax: bMyKallax, my_lantern: bMyLantern, my_tvconsole: bMyTvConsole, my_spkstand: bMySpkStand, my_wallspk: bMyWallSpk, my_block: bMyBlock, my_deskchair: bMyDeskChair };
+Object.assign(BUILD, { my_media: bMyMedia2, my_whiteshelf: bMyWhiteShelf2, my_crateshelf: bMyCrateShelf2, my_alexdesk: bMyAlexDesk2, my_pleatlamp: bMyPleatLamp3, my_egglamp: bMyEggLamp2, my_wovenlamp: bMyWovenLamp2, my_sectional: bMySectional2 });
 
 const meshes = new Map(); // id -> { g, pick }
 const meshCache = new Map(); // meshKey -> THREE.Group (unit: feet, centered, floor at 0)
@@ -2243,7 +2441,15 @@ function fillSel() {
   $("s-name").value = it.name; $("s-w").value = it.w; $("s-d").value = it.d; $("s-h").value = it.h;
   $("s-e").value = it.e; $("s-r").value = it.rot; $("s-c").value = it.c; $("s-flip").checked = !!it.flip; $("s-type").value = it.mesh ? "scan" : it.type;
   $("s-type").disabled = !!it.mesh;
-  $("s-keep").hidden = it.cat !== "idea"; $("s-free").hidden = it.cat !== "fixed"; selReadout();
+  $("s-keep").hidden = it.cat !== "idea"; $("s-free").hidden = it.cat !== "fixed"; fillIns(it); selReadout();
+}
+// Kallax units: one drop-down per cube, so inserts can be swapped to try out arrangements.
+function fillIns(it) {
+  const on = it.type === "my_kallax" && !it.mesh; $("s-ins-row").hidden = !on; if (!on) return;
+  const { rows, cols } = kxGrid(it), ins = String(it.ins || "").padEnd(rows * cols, "o").slice(0, rows * cols), el = $("s-ins");
+  el.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  el.innerHTML = [...ins].map((k, i) => `<select data-i="${i}" aria-label="Cube ${i + 1}" style="min-width:0;padding:6px 2px">${Object.entries(KX).map(([v, n]) => `<option value="${v}"${v === k ? " selected" : ""}>${n}</option>`).join("")}</select>`).join("");
+  el.querySelectorAll("select").forEach((sel) => { sel.onchange = () => { snapshot(); const a = [...String(it.ins || "").padEnd(rows * cols, "o").slice(0, rows * cols)]; a[+sel.dataset.i] = sel.value; it.ins = a.join(""); rebuild(); }; });
 }
 function zoneOf(x, z) { return S.zones.find((zn) => !zn.small && x >= zn.x0 && x <= zn.x1 && z >= zn.z0 && z <= zn.z1); }
 function selReadout() {
@@ -2693,7 +2899,7 @@ new ResizeObserver(sizeView).observe(stage);
 
 $("o-sun-v").textContent = `${$("o-sun").value}°`; placeSun(); buildSky();
 readColors(); fillInputs(); listSaved(); fillSel(); listItems(); setMode("plan"); restoreMeshes(); requestAnimationFrame(frame);
-if (keptOld) toast("Updated from your Nov 14 photos. Your old arrangement is under Layouts → Before the photo update.");
+if (keptOld) toast("Updated from your Dec 29 photos. Your old arrangement is under Layouts → Before the Dec 29 photo update.");
 })();
 </script>
 
